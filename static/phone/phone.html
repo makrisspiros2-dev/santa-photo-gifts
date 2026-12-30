@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Santa Cam">
+<link rel="apple-touch-icon" href="/static/phone/icon.png">
+<link rel="manifest" href="/static/phone/manifest.json">
+<title>Santa Cam</title>
+<link rel="stylesheet" href="/static/phone/phone.css">
+</head>
+<body>
+<div class="top">
+  <div class="brand">🎅 Santa Cam</div>
+  <div id="net" class="net">…</div>
+</div>
+<div id="family" class="family">
+  <div class="label">Οικογένεια</div>
+  <div id="num" class="num">–</div>
+  <div id="count" class="count"></div>
+</div>
+<div id="msg" class="msg"></div>
+<div id="queue" class="queue"></div>
+<div class="bottom">
+  <label id="shoot" class="shoot disabled">
+    <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+    <span>📷</span><b>Λήψη</b>
+  </label>
+  <div class="row">
+    <label id="lib" class="sec disabled"><input id="libIn" type="file" accept="image/*" multiple hidden>🖼️ Από συλλογή</label>
+    <button id="newFam" class="sec hidden">＋ Νέα οικογένεια</button>
+  </div>
+</div>
+<script src="/static/phone/phone.js"></script>
+</body>
+</html>

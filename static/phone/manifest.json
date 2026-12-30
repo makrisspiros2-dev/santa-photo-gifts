@@ -1,0 +1,2 @@
+{"name": "Santa Cam", "short_name": "Santa Cam", "start_url": "/phone", "display": "standalone",
+ "background_color": "#1a0b0e", "theme_color": "#b3122a", "icons": [{"src": "/static/phone/icon.png", "sizes": "180x180", "type": "image/png"}]}

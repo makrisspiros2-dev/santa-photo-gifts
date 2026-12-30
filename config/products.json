@@ -1,0 +1,124 @@
+{
+  "_σημείωση": "ΕΝΔΕΙΚΤΙΚΕΣ διαστάσεις σε mm – θα αντικατασταθούν με τις πραγματικές. canvas_mm = τελικό μέγεθος προϊόντος, bleed_mm = επιπλέον εικόνα γύρω-γύρω, photo_box_mm = [x, y, πλάτος, ύψος] αν η φωτογραφία πιάνει μόνο μέρος του canvas (κούπα). preview_scale = σχετικό μέγεθος στην προεπισκόπηση.",
+  "catalog_version": 2,
+  "currency": "€",
+  "products": [
+    {
+      "key": "mug",
+      "name": "Κούπα",
+      "price": 15.0,
+      "enabled": true,
+      "printer": "sublimation",
+      "canvas_mm": [
+        200,
+        85
+      ],
+      "photo_box_mm": [
+        55,
+        2.5,
+        90,
+        80
+      ],
+      "bleed_mm": 0,
+      "shape": "rect",
+      "corner_mm": 0,
+      "mirror": true,
+      "preview": "mug",
+      "template": "xmas"
+    },
+    {
+      "key": "magnet_small",
+      "name": "Μαγνητάκι μικρό",
+      "price": 5.0,
+      "enabled": true,
+      "printer": "sublimation",
+      "canvas_mm": [
+        60,
+        40
+      ],
+      "photo_box_mm": null,
+      "bleed_mm": 2,
+      "shape": "rounded",
+      "corner_mm": 3,
+      "mirror": true,
+      "preview": "magnet",
+      "preview_scale": 0.72,
+      "template": "xmas"
+    },
+    {
+      "key": "magnet_large",
+      "name": "Μαγνητάκι μεγάλο",
+      "price": 7.0,
+      "enabled": true,
+      "printer": "sublimation",
+      "canvas_mm": [
+        90,
+        60
+      ],
+      "photo_box_mm": null,
+      "bleed_mm": 2,
+      "shape": "rounded",
+      "corner_mm": 3,
+      "mirror": true,
+      "preview": "magnet",
+      "preview_scale": 1.0,
+      "template": "xmas"
+    },
+    {
+      "key": "mousepad",
+      "name": "Mousepad",
+      "price": 12.0,
+      "enabled": true,
+      "printer": "sublimation",
+      "canvas_mm": [
+        230,
+        190
+      ],
+      "photo_box_mm": null,
+      "bleed_mm": 3,
+      "shape": "rounded",
+      "corner_mm": 6,
+      "mirror": true,
+      "preview": "mousepad",
+      "template": "xmas"
+    },
+    {
+      "key": "keychain",
+      "name": "Μπρελόκ",
+      "price": 6.0,
+      "enabled": true,
+      "printer": "sublimation",
+      "canvas_mm": [
+        35,
+        50
+      ],
+      "photo_box_mm": null,
+      "bleed_mm": 2,
+      "shape": "rounded",
+      "corner_mm": 4,
+      "mirror": true,
+      "preview": "keychain",
+      "template": "xmas"
+    },
+    {
+      "key": "photo10x15",
+      "name": "Φωτογραφία 10×15",
+      "price": 4.0,
+      "enabled": true,
+      "printer": "photo",
+      "canvas_mm": [
+        152,
+        102
+      ],
+      "photo_box_mm": null,
+      "bleed_mm": 0,
+      "shape": "rect",
+      "corner_mm": 0,
+      "mirror": false,
+      "preview": "print",
+      "template": "xmas",
+      "orient": "photo",
+      "auto_print": true
+    }
+  ]
+}

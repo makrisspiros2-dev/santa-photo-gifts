@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Ενημέρωση για τις φωτογραφίες</title>
+<style>
+@page{size:A4;margin:18mm}
+body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#222;max-width:180mm;margin:20px auto;line-height:1.5;font-size:15px}
+h1{color:#8e0d20;font-size:28px;margin-bottom:4px}h2{font-size:18px;margin:18px 0 4px;color:#8e0d20}
+.box{border:3px solid #d4af37;border-radius:16px;padding:18px 24px}
+.noprint{margin:20px 0}@media print{.noprint{display:none}}
+</style>
+</head>
+<body>
+<div class="noprint"><button onclick="print()">🖨️ Εκτύπωση</button> <small>Μπορείτε να διορθώσετε το κείμενο πριν την εκτύπωση (κάντε κλικ πάνω του).</small></div>
+<div class="box" contenteditable="true">
+<h1>🎅 Φωτογραφίες με τον Άη Βασίλη</h1>
+<p><b>Ενημέρωση γονέων / κηδεμόνων</b></p>
+<h2>Τι φωτογραφίζουμε και γιατί</h2>
+<p>Φωτογραφίζουμε την οικογένειά σας <b>μόνο αν το επιθυμείτε</b>, αποκλειστικά για να σας δείξουμε και να φτιάξουμε τα αναμνηστικά προϊόντα που θα επιλέξετε.</p>
+<h2>Πού αποθηκεύονται</h2>
+<p>Οι φωτογραφίες μεταφέρονται κρυπτογραφημένες σε τοπικό υπολογιστή του περιπτέρου. <b>Δεν ανεβαίνουν στο διαδίκτυο</b>, δεν δημοσιεύονται και δεν χρησιμοποιούνται για διαφήμιση.</p>
+<h2>Πόσο διατηρούνται</h2>
+<p>Αν δεν γίνει παραγγελία, οι φωτογραφίες διαγράφονται αυτόματα σε <b><span id="h">24</span> ώρες</b>.
+   Αν γίνει παραγγελία, διαγράφονται αυτόματα <b><span id="d">30</span> ημέρες</b> μετά (για τυχόν επανεκτύπωση).</p>
+<h2>Τα δικαιώματά σας</h2>
+<p>Μπορείτε να ζητήσετε <b>άμεση διαγραφή</b> των φωτογραφιών σας οποιαδήποτε στιγμή, στο περίπτερο ή στο: ______________________</p>
+<p>Υπεύθυνος: ______________________________________</p>
+</div>
+<script>
+fetch("/api/settings").then(r => r.json()).then(d => {
+  document.getElementById("h").textContent = d.settings.unordered_retention_hours;
+  document.getElementById("d").textContent = d.settings.retention_days;
+}).catch(() => {});
+</script>
+</body>
+</html>

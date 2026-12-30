@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Photo Gifts – Διαχείριση</title>
+<link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🎅 Santa Photo Gifts <span id="version" class="muted"></span></div>
+  <nav class="tabs">
+    <button data-tab="capture" class="active">📸 Φωτογράφιση</button>
+    <button data-tab="orders">🧾 Παραγγελίες</button>
+    <button data-tab="products">📐 Προϊόντα</button>
+    <button data-tab="settings">⚙️ Ρυθμίσεις</button>
+  </nav>
+  <div class="status">
+    <span id="phoneStatus" class="pill">iPhone: –</span>
+    <span id="tvStatus" class="pill">TV: –</span>
+    <span id="wsStatus" class="pill bad">εκτός σύνδεσης</span>
+  </div>
+</header>
+
+<main>
+<!-- ============================ CAPTURE ============================ -->
+<section id="tab-capture" class="tab active">
+  <div class="sessionbar">
+    <button id="btnNew" class="btn big primary" title="Πλήκτρο N">＋ Νέα οικογένεια</button>
+    <div id="sessionInfo" class="sessioninfo">Δεν υπάρχει ενεργή οικογένεια</div>
+    <div class="spacer"></div>
+    <div id="stats" class="muted"></div>
+    <button id="btnTvClear" class="btn">🖥️ Καθαρισμός TV</button>
+    <button id="btnRecent" class="btn">🕘 Πρόσφατες</button>
+  </div>
+
+  <div id="recent" class="card hidden"></div>
+
+  <div class="card">
+    <div class="cardhead">
+      <h2>1. Επιλογή φωτογραφίας</h2>
+      <span class="muted">Πλήκτρα 1–9 για επιλογή, Enter για επιβεβαίωση</span>
+      <div class="spacer"></div>
+      <label class="btn small" title="Αν το iPhone δεν συνδέεται: προσθήκη αρχείου από το Mac (AirDrop/USB)">
+        ⤓ Από αρχείο <input id="fileAdd" type="file" accept="image/*" multiple hidden></label>
+    </div>
+    <div id="photos" class="photos"><div class="empty">Πατήστε «Νέα οικογένεια» και φωτογραφίστε με το iPhone.</div></div>
+    <div class="actions">
+      <button id="btnConfirm" class="btn big success" disabled>✓ Επιβεβαίωση φωτογραφίας</button>
+      <button id="btnUnconfirm" class="btn hidden">↺ Αλλαγή φωτογραφίας</button>
+      <span id="confirmMsg" class="muted"></span>
+    </div>
+  </div>
+
+  <div class="card" id="productsCard">
+    <div class="cardhead"><h2>2. Προϊόντα & παραγγελία</h2><span class="muted">«✂ Κάδρο» για διόρθωση της περικοπής</span></div>
+    <div id="products" class="products"><div class="empty">Οι προεπισκοπήσεις εμφανίζονται μετά την επιβεβαίωση φωτογραφίας.</div></div>
+    <div id="lines" class="lines"></div>
+    <div class="orderbar">
+      <input id="custName" placeholder="Όνομα (προαιρετικό)" maxlength="80">
+      <input id="custNotes" placeholder="Σημειώσεις (προαιρετικό)" maxlength="300">
+      <label class="consent"><input id="consent" type="checkbox"> Ο γονέας ενημερώθηκε για τη χρήση & διαγραφή των φωτογραφιών</label>
+      <div class="spacer"></div>
+      <div class="total">Σύνολο: <b id="total">0,00 €</b></div>
+      <button id="btnOrder" class="btn big primary" disabled>🧾 Καταχώρηση παραγγελίας</button>
+    </div>
+    <div id="orderDone" class="orderdone hidden"></div>
+    <div id="editBar" class="orderbar editbar hidden">
+      <b id="editTitle"></b>
+      <span class="muted">Αλλάξτε ποσότητες, μεγέθη ή προσθέστε προϊόντα και πατήστε Αποθήκευση.</span>
+      <div class="spacer"></div>
+      <div class="total">Νέο σύνολο: <b id="editTotal">0,00 €</b></div>
+      <button id="btnEditCancel" class="btn">Άκυρο</button>
+      <button id="btnEditSave" class="btn big primary">💾 Αποθήκευση αλλαγών</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ORDERS ============================ -->
+<section id="tab-orders" class="tab">
+  <div class="sessionbar">
+    <div class="filters" id="statusFilters">
+      <button data-status="" class="chip active">Όλες</button>
+      <button data-status="new" class="chip">Νέα</button>
+      <button data-status="in_production" class="chip">Σε παραγωγή</button>
+      <button data-status="ready" class="chip">Έτοιμη</button>
+      <button data-status="delivered" class="chip">Παραδόθηκε</button>
+      <button data-status="cancelled" class="chip">Ακυρώθηκε</button>
+    </div>
+    <input id="orderSearch" placeholder="Αναζήτηση # ή όνομα">
+  </div>
+  <div id="orders" class="orders"></div>
+</section>
+
+<!-- ============================ PRODUCTS ============================ -->
+<section id="tab-products" class="tab">
+  <div class="card">
+    <div class="cardhead">
+      <h2>📐 Προϊόντα: τιμές, διαστάσεις, σχήμα</h2>
+      <div class="spacer"></div>
+      <span class="muted">Προεπισκόπηση με:</span>
+      <label class="row"><input type="radio" name="pvSrc" value="pattern" checked> δοκιμαστικό μοτίβο</label>
+      <label class="row"><input type="radio" name="pvSrc" value="photo" id="pvPhoto"> τελευταία φωτογραφία</label>
+    </div>
+    <p class="muted small">Όλες οι διαστάσεις σε χιλιοστά (mm), όπως μετριούνται πάνω στο λευκό προϊόν.
+      Η <b>δοκιμαστική εκτύπωση</b> τυπώνει ό,τι βλέπετε, ακόμη και πριν το αποθηκεύσετε, με λευκή γραμμή κοπής και τις διαστάσεις γραμμένες πάνω του.
+      Οι παραγγελίες που έχουν ήδη καταχωρηθεί κρατούν τις διαστάσεις που είχαν τότε.</p>
+  </div>
+  <div class="card" id="tplCard">
+    <div class="cardhead"><h2>🎄 Χριστουγεννιάτικο template με λογότυπο</h2></div>
+    <div class="tplgrid">
+      <div class="tpllogo"><img id="tplLogo" alt="" class="hidden"><span id="tplNoLogo" class="muted">Χωρίς λογότυπο</span></div>
+      <div>
+        <p class="muted small">Κορνίζα γύρω από τη φωτογραφία, με γκι, χιόνι και το λογότυπό σας. Το ενεργοποιείτε σε κάθε προϊόν
+          παρακάτω, στο πεδίο <b>Template</b>. Η φωτογραφία μπαίνει μέσα στο παράθυρο και το κάδρο της προσαρμόζεται μόνο του.</p>
+        <div class="fgrid">
+          <label>Λογότυπο (PNG με διάφανο φόντο, ή JPG)
+            <span class="row"><button class="btn" id="tplUpload" type="button">⬆️ Ανέβασμα λογότυπου</button>
+            <button class="btn small hidden" id="tplRemove" type="button">🗑 Αφαίρεση</button></span>
+            <input type="file" id="tplFile" accept="image/png,image/jpeg,image/webp" hidden></label>
+          <label>Χρώμα κορνίζας <select id="tplStyle"></select></label>
+          <label>Ευχή στο πάνω μέρος (μόνο σε μεγάλα προϊόντα, π.χ. mousepad) <input id="tplText" maxlength="40" placeholder="π.χ. Καλά Χριστούγεννα 2026"></label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="productEditors"></div>
+</section>
+
+<!-- ============================ SETTINGS ============================ -->
+<section id="tab-settings" class="tab">
+  <div class="grid2">
+    <div class="card">
+      <h2>📱 Σύνδεση iPhone</h2>
+      <ol class="steps">
+        <li><b>Μία φορά:</b> σκανάρετε το QR «Πρώτη ρύθμιση» και εγκαταστήστε το πιστοποιητικό (οδηγίες στη σελίδα).</li>
+        <li>Σκανάρετε το QR «Κάμερα» και πατήστε Κοινοποίηση → «Προσθήκη στην οθόνη Αφετηρίας».</li>
+      </ol>
+      <div class="qrs">
+        <figure><img id="qrSetup" alt=""><figcaption>Πρώτη ρύθμιση</figcaption></figure>
+        <figure><img id="qrPhone" alt=""><figcaption>Κάμερα iPhone</figcaption></figure>
+      </div>
+      <p class="muted small" id="urlInfo"></p>
+      <button id="btnRotate" class="btn small">🔑 Νέο κλειδί σύζευξης (αποσυνδέει το παλιό iPhone)</button>
+    </div>
+
+    <div class="card">
+      <h2>📏 Μεγέθη & τιμές προϊόντων</h2>
+      <p>Το <b>κανονικό μέγεθος</b>, τα <b>επιπλέον μεγέθη</b> (π.χ. μπρελόκ 5×5 και 4×6, το καθένα με τη δική του τιμή),
+        το σχήμα και η δοκιμαστική εκτύπωση ρυθμίζονται στην καρτέλα <b>📐 Προϊόντα</b>.</p>
+      <p class="muted small">Στην παραγγελία, κάθε προϊόν έχει επιλογή μεγέθους και <b>«📏 Άλλο μέγεθος…»</b> για οποιοδήποτε πλάτος × ύψος.</p>
+      <button class="btn primary" onclick="showTab('products')">📐 Ρύθμιση μεγεθών</button>
+    </div>
+
+    <div class="card span2">
+      <h2>🖨️ Εκτυπωτές</h2>
+      <div id="printerForms" class="grid2"></div>
+    </div>
+
+    <div class="card span2">
+      <h2>✨ Βελτίωση φωτογραφίας</h2>
+      <p>Κάθε φωτογραφία του iPhone γίνεται αυτόματα <b>φωτεινότερη</b>, με <b>περισσότερη αντίθεση</b> και <b>πιο ζωντανά χρώματα</b>,
+        και διορθώνεται το πορτοκαλί του φωτισμού. Ισχύει για τις <b>νέες</b> φωτογραφίες.</p>
+      <label>Ένταση <select id="enhLevel"></select></label>
+      <button id="btnEnhPreview" class="btn small">👀 Δοκιμή στην τελευταία φωτογραφία</button>
+      <figure id="enhFig" class="hidden enhfig"><img id="enhImg" alt="">
+        <figcaption><span>Όπως τραβήχτηκε</span><span>Με βελτίωση</span></figcaption></figure>
+    </div>
+
+    <div class="card">
+      <h2>🖥️ Τηλεόραση</h2>
+      <label>Τίτλος <input id="tvTitle"></label>
+      <label>Υπότιτλος <input id="tvSubtitle"></label>
+      <label>Κείμενο αναμονής <input id="tvIdle"></label>
+      <label class="row"><input type="checkbox" id="tvPrices"> Εμφάνιση τιμών</label>
+      <p><a href="/tv" target="_blank">Άνοιγμα οθόνης TV ↗</a></p>
+    </div>
+
+    <div class="card">
+      <h2>🔒 Απόρρητο & διατήρηση</h2>
+      <label>Διαγραφή φωτογραφιών παραγγελιών μετά από (ημέρες) <input id="retDays" type="number" min="1" max="365"></label>
+      <label>Διαγραφή φωτογραφιών χωρίς παραγγελία μετά από (ώρες) <input id="retHours" type="number" min="1" max="720"></label>
+      <label class="row"><input type="checkbox" id="reqConsent"> Υποχρεωτική επιβεβαίωση ενημέρωσης γονέα</label>
+      <label class="row"><input type="checkbox" id="phoneNew"> Το iPhone μπορεί να ξεκινά νέα οικογένεια</label>
+      <label>Φωτογραφίες ανά οικογένεια (ένδειξη) <input id="perSession" type="number" min="1" max="10"></label>
+      <p><a href="/notice" target="_blank">Πινακίδα ενημέρωσης γονέων (για εκτύπωση) ↗</a></p>
+      <button id="btnRetention" class="btn small">🧹 Εκτέλεση αυτόματης διαγραφής τώρα</button>
+      <p class="muted small" id="dataDir"></p>
+    </div>
+  </div>
+  <div class="savebar"><button id="btnShutdown" class="btn">⏻ Τερματισμός προγράμματος</button>
+    <button id="btnSaveSettings" class="btn big primary">💾 Αποθήκευση ρυθμίσεων</button></div>
+</section>
+</main>
+
+<!-- crop editor -->
+<div id="cropModal" class="modal hidden">
+  <div class="modalbox">
+    <div class="cardhead"><h2 id="cropTitle">Κάδρο</h2><div class="spacer"></div><button class="btn" id="cropClose">✕</button></div>
+    <div class="cropwrap"><canvas id="cropCanvas"></canvas><img id="cropPreview" class="croppreview" alt=""></div>
+    <div class="actions">
+      <label>Μέγεθος φωτογραφίας <input id="cropZoom" type="range" min="0.2" max="3" step="0.01"> <b id="cropZoomTxt">100%</b></label>
+      <button class="btn small" id="cropFit" title="Όλη η φωτογραφία μέσα στο κάδρο (λευκό γύρω της)">⤢ Ολόκληρη</button>
+      <button class="btn small" id="cropFill" title="Η φωτογραφία γεμίζει το κάδρο">⬛ Γέμισμα</button>
+      <span class="muted">Σύρετε τη φωτογραφία για μετακίνηση · ροδέλα για μέγεθος</span>
+      <div class="spacer"></div>
+      <button class="btn" id="cropReset">Αυτόματο</button>
+      <button class="btn primary" id="cropSave">Εφαρμογή</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/admin.js"></script>
+</body>
+</html>

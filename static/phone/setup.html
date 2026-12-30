@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Cam – Πρώτη ρύθμιση</title>
+<style>
+body{font-family:-apple-system,system-ui,sans-serif;background:#1a0b0e;color:#fff;padding:20px;line-height:1.45;max-width:640px;margin:auto}
+h1{font-size:24px}.step{background:#2a1418;border-radius:14px;padding:14px;margin:12px 0}
+.step b.n{display:inline-block;background:#b3122a;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-right:6px}
+a.btn{display:block;text-align:center;background:#b3122a;color:#fff;text-decoration:none;padding:16px;border-radius:14px;font-size:18px;font-weight:700;margin-top:10px}
+small{opacity:.75}
+</style>
+</head>
+<body>
+<h1>🎅 Santa Cam – πρώτη ρύθμιση iPhone</h1>
+<p>Γίνεται <b>μία φορά</b>. Έτσι οι φωτογραφίες πηγαίνουν στο MacBook κρυπτογραφημένες (HTTPS), μόνο μέσα στο τοπικό Wi-Fi.</p>
+<div class="step"><b class="n">1</b>Πατήστε το κουμπί και επιλέξτε <b>«Αποδοχή / Allow»</b>.
+  <a class="btn" href="/ca.crt">⤓ Λήψη πιστοποιητικού</a></div>
+<div class="step"><b class="n">2</b>Ανοίξτε <b>Ρυθμίσεις</b> → πάνω-πάνω <b>«Λήφθηκε προφίλ»</b> → <b>Εγκατάσταση</b> (κωδικός iPhone) → Εγκατάσταση.
+  <br><small>Αν δεν φαίνεται: Ρυθμίσεις → Γενικά → VPN και διαχείριση συσκευών.</small></div>
+<div class="step"><b class="n">3</b>Ρυθμίσεις → Γενικά → Πληροφορίες → (τέλος σελίδας) <b>Ρυθμίσεις εμπιστοσύνης πιστοποιητικών</b> →
+  ενεργοποιήστε το <b>«Santa Photo Gifts Local CA»</b>.</div>
+<div class="step"><b class="n">4</b>Σκανάρετε με την κάμερα το QR <b>«Κάμερα iPhone»</b> από τις Ρυθμίσεις του MacBook.
+  Στη σελίδα που ανοίγει: <b>Κοινοποίηση ⬆️ → Προσθήκη στην οθόνη Αφετηρίας</b>.
+  <a class="btn" id="test" href="#">🔒 Δοκιμή ασφαλούς σύνδεσης</a>
+  <small>Η δοκιμή πρέπει να ανοίξει τη σελίδα «Santa Cam» χωρίς προειδοποίηση ασφαλείας.</small></div>
+<script>
+fetch("/setup/info").then(r => r.json()).then(i => {
+  document.getElementById("test").href = i.phone_https ? `https://${location.hostname}:${i.https_port}/phone` : "/phone";
+});
+</script>
+</body>
+</html>

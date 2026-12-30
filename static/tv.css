@@ -1,0 +1,41 @@
+:root{--gold:#f3d27a;--gold2:#d4af37;--red:#8e0d20}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;cursor:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#fff;
+  background:radial-gradient(ellipse at 50% 0%,#c21d34 0%,#8e0d20 45%,#3d0610 100%)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.lights{position:fixed;top:0;left:0;right:0;height:26px;display:flex;justify-content:space-around;z-index:2}
+.lights span{width:14px;height:20px;border-radius:50% 50% 45% 45%;margin-top:8px;animation:blink 2.4s infinite;box-shadow:0 0 14px currentColor}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+header{position:relative;z-index:3;text-align:center;padding-top:2.2vh}
+h1{margin:0;font-family:"Snell Roundhand","Apple Chancery","Brush Script MT",cursive;font-size:7.2vh;font-weight:700;color:var(--gold);
+  text-shadow:0 3px 0 #5a0712,0 0 28px rgba(243,210,122,.55);letter-spacing:.02em}
+header p{margin:.3vh 0 0;font-size:2.4vh;color:#ffe9c4;opacity:.95}
+.screen{position:relative;z-index:3;height:calc(100vh - 13vh);transition:opacity .6s}
+.hidden{display:none!important}
+/* idle */
+.idlebox{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh}
+.santa{font-size:22vh;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2vh) rotate(3deg)}}
+.idletext{font-size:4.6vh;font-weight:700;margin:0;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.idleproducts{display:flex;gap:1.6vw;flex-wrap:wrap;justify-content:center;max-width:90vw}
+.idleproducts span{background:rgba(255,255,255,.12);border:1px solid rgba(243,210,122,.5);border-radius:999px;padding:1vh 1.6vw;font-size:2.4vh}
+/* products */
+.family{text-align:center;font-size:2.2vh;color:#ffe9c4;margin:.6vh 0 1vh}
+.grid{display:grid;gap:1.6vh 1.4vw;padding:0 3vw;height:calc(100% - 5vh)}
+.card{grid-column:span 2;background:linear-gradient(180deg,#fffdf8,#f4ecdf);border-radius:2.2vh;display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 1.2vh 3vh rgba(0,0,0,.35),inset 0 0 0 .4vh var(--gold2);color:#3a1a12;overflow:hidden;position:relative;
+  animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.card img{flex:1;min-height:0;width:100%;object-fit:contain;padding:1vh 1vw 0}
+.card .label{width:100%;display:flex;justify-content:space-between;align-items:center;padding:.8vh 1.2vw 1.2vh;gap:1vw}
+.card .name{font-size:2.5vh;font-weight:700}
+.card .price{background:linear-gradient(180deg,#c21d34,#8e0d20);color:#fff;border-radius:1vh;padding:.4vh 1vw;font-size:2.7vh;font-weight:800;white-space:nowrap}
+.card::before{content:"❄";position:absolute;left:1vw;top:.6vh;color:#c9a54a;font-size:2.2vh;opacity:.7}
+/* thanks */
+.thanksbox{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh}
+.thanksbox .big{font-size:9vh;font-weight:800;color:var(--gold);text-shadow:0 4px 0 #5a0712}
+.thankstext{font-size:4vh}
+.thanksgrid{display:flex;gap:2vw}
+.thanksgrid img{height:28vh;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+.fshint{position:fixed;bottom:1vh;right:1vw;z-index:5;font-size:1.4vh;opacity:.5}

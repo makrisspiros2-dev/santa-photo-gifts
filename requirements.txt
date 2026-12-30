@@ -1,0 +1,10 @@
+# Βασικές βιβλιοθήκες. Το install.command τις εγκαθιστά μόνο ως έτοιμα πακέτα (--only-binary),
+# ώστε σε κάθε Intel Mac να μπαίνει η νεότερη έκδοση που υποστηρίζει το δικό του macOS.
+fastapi>=0.100
+uvicorn>=0.23
+websockets>=11
+python-multipart>=0.0.6
+pillow>=9.5
+numpy>=1.21
+qrcode>=7.4
+cryptography>=42

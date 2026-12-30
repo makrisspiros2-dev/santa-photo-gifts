@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+*.app/
+*.zip
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.DS_Store
+# runtime data (photos of families, database, certificates) lives in ~/SantaPhotoGifts-Data, never here
+SantaPhotoGifts-Data/
+*.db
+*.db-wal
+*.db-shm

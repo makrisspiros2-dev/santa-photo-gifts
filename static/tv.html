@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa’s Magic Gifts</title>
+<link rel="stylesheet" href="/static/tv.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+<header>
+  <h1 id="title">Santa’s Magic Gifts</h1>
+  <p id="subtitle"></p>
+</header>
+
+<section id="idle" class="screen">
+  <div class="idlebox">
+    <div class="santa">🎅</div>
+    <p id="idleText" class="idletext"></p>
+    <div id="idleProducts" class="idleproducts"></div>
+  </div>
+</section>
+
+<section id="products" class="screen hidden">
+  <div class="family" id="family"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="thanks" class="screen hidden">
+  <div class="thanksbox">
+    <div class="big">🎄 Ευχαριστούμε! 🎄</div>
+    <div id="thanksText" class="thankstext"></div>
+    <div id="thanksGrid" class="thanksgrid"></div>
+  </div>
+</section>
+<div id="fsHint" class="fshint">Διπλό κλικ για πλήρη οθόνη</div>
+<script src="/static/tv.js"></script>
+</body>
+</html>
